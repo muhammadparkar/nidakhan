@@ -1,26 +1,95 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --navy: #0d5b7a;
+  --navy-deep: #06222f;
+  --aqua: #4dbcc9;
+  --emerald: #1f7a5c;
+  --peach: #f2c9b6;
+  --sand: #dbae8f;
+  --sand-strong: #c8946b;
+  --stone: #a6a9a1;
+  --light: #fbf7f1;
+  --white: #ffffff;
+  --success: #2d7a4f;
+  --error: #c0392b;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+  --color-aqua: var(--aqua);
+  --color-emerald: var(--emerald);
+  --color-peach: var(--peach);
+  --color-sand: var(--sand);
+  --color-sand-strong: var(--sand-strong);
+  --color-stone: var(--stone);
+  --color-light: var(--light);
+  --color-white: var(--white);
+  --color-success: var(--success);
+  --color-error: var(--error);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+}
+
+section[id],
+footer[id] {
+  scroll-margin-top: 6rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--light);
+  color: var(--navy-deep);
+  font-family: var(--font-body), sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--sand);
+  color: var(--navy-deep);
+}
+
+/* Animated icon pulse (used outside scroll-driven GSAP timelines) */
+@keyframes sparkle-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.7;
+  }
+}
+
+.sparkle-pulse {
+  animation: sparkle-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 32s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
